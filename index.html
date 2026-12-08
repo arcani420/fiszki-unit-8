@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiszki Angielski – Unit 8 (Vocabulary, Listening, Challenge!)</title>
+  <!-- Czcionka Inter dla maksymalnej czytelności -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Zmienne kolorystyczne i design tokens */
+    :root {
+      --bg: #f1f5f9;
+      --bg-gradient: radial-gradient(circle at top, #e2e8f0 0%, #f1f5f9 65%);
+      --card-bg: #ffffff;
+      --card-back-bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --vocab: #0284c7;
+      --vocab-light: #e0f2fe;
+      --listening: #7c3aed;
+      --listening-light: #ede9fe;
+      --challenge: #1e3a8a;
+      --challenge-light: #dbeafe;
+      --star: #f59e0b;
+      --star-bg: #fef3c7;
+      --star-border: #fcd34d;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-gradient: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+        --card-bg: #1e293b;
+        --card-back-bg: #172033;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --vocab: #38bdf8;
+        --vocab-light: rgba(56, 189, 248, 0.15);
+        --listening: #a78bfa;
+        --listening-light: rgba(167, 139, 250, 0.15);
+        --challenge: #60a5fa;
+        --challenge-light: rgba(96, 165, 250, 0.15);
+        --star: #fbbf24;
+        --star-bg: rgba(245, 158, 11, 0.18);
+        --star-border: rgba(251, 191, 36, 0.4);
+        --shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 44px;
+      overflow-x: hidden;
+    }
+
+    /* Nagłówek aplikacji */
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+      max-width: 760px;
+      width: 100%;
+    }
+
+    .unit-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--challenge-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Filtry kolumn + sekcja "Do powtórki" */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      max-width: 840px;
+      width: 100%;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--muted);
+    }
+
+    .filter-btn.active {
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.35);
+    }
+
+    .filter-btn.active[data-cat="all"] {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .filter-btn.active[data-cat="all"] {
+        background: #f8fafc;
+        color: #0f172a;
+      }
+    }
+
+    .filter-btn.active[data-cat="vocabulary"] {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .filter-btn.active[data-cat="listening"] {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    .filter-btn.active[data-cat="challenge"] {
+      background: #1e3a8a;
+      color: #ffffff;
+    }
+
+    /* Wyróżniony przycisk sekcji trudnych słówek */
+    .filter-btn[data-cat="starred"] {
+      border-color: var(--star-border);
+      background: var(--star-bg);
+      color: #b45309;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .filter-btn[data-cat="starred"] {
+        color: #fbbf24;
+      }
+    }
+
+    .filter-btn.active[data-cat="starred"] {
+      background: #d97706;
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px -3px rgba(217, 119, 6, 0.45);
+    }
+
+    /* Pasek narzędzi (tasowanie, kolejność, kierunek, licznik) */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .tool-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.active-toggle {
+      background: var(--challenge-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tool-btn.danger-btn:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+
+    .counter {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding: 6px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* Scena 3D fiszki */
+    .scene {
+      width: 100%;
+      max-width: 580px;
+      height: 330px;
+      perspective: 1200px;
+      margin-bottom: 18px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 28px 36px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-top: 8px solid var(--vocab);
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: var(--card-back-bg);
+    }
+
+    .card-face.cat-vocabulary { border-top-color: #0284c7; }
+    .card-face.cat-listening  { border-top-color: #7c3aed; }
+    .card-face.cat-challenge  { border-top-color: #1e3a8a; }
+
+    /* Delikatna złota poświata gdy karta jest zaznaczona do powtórki */
+    .card-face.is-starred-face {
+      box-shadow: 0 18px 36px -10px rgba(245, 158, 11, 0.22), 0 0 0 2px var(--star-border);
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .badge.cat-vocabulary { background: var(--vocab-light); color: var(--vocab); }
+    .badge.cat-listening  { background: var(--listening-light); color: var(--listening); }
+    .badge.cat-challenge  { background: var(--challenge-light); color: var(--challenge); }
+
+    /* Przycisk gwiazdki w prawym górnym rogu karty */
+    .star-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: var(--card-back-bg);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      z-index: 5;
+    }
+
+    .star-btn:hover {
+      border-color: var(--star);
+      color: var(--star);
+      transform: scale(1.04);
+    }
+
+    .star-btn.starred {
+      background: var(--star-bg);
+      border-color: var(--star);
+      color: #d97706;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .star-btn.starred {
+        color: #fbbf24;
+      }
+    }
+
+    .side-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .word-main {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .phonetic {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-family: 'Lucida Sans Unicode', 'Arial Unicode MS', sans-serif;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Komunikat gdy sekcja "Do powtórki" jest pusta */
+    .empty-state {
+      display: none;
+      width: 100%;
+      max-width: 580px;
+      background: var(--card-bg);
+      border: 2px dashed var(--border);
+      border-radius: 22px;
+      padding: 44px 28px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-icon {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .empty-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* Pasek postępu */
+    .progress-wrap {
+      width: 100%;
+      max-width: 580px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Przyciski nawigacji */
+    .nav-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      width: 100%;
+      max-width: 580px;
+    }
+
+    .nav-btn {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--muted);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-btn.flip-main {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+    }
+
+    .nav-btn.flip-main:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .nav-btn.star-action {
+      border-color: var(--star-border);
+      color: #b45309;
+      background: var(--star-bg);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .nav-btn.star-action {
+        color: #fbbf24;
+      }
+    }
+
+    /* Sekcja podglądu listy i szybkiego zaznaczania słówek */
+    .list-drawer-wrap {
+      width: 100%;
+      max-width: 720px;
+      margin-top: 22px;
+    }
+
+    .drawer-toggle-btn {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .drawer-toggle-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .word-list-panel {
+      display: none;
+      margin-top: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      max-height: 420px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .word-list-panel.open {
+      display: block;
+    }
+
+    .word-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .word-row:last-child {
+      border-bottom: none;
+    }
+
+    .word-row:hover {
+      background: var(--card-back-bg);
+    }
+
+    .word-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .word-row-en {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .word-row-pl {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .word-row-star {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .word-row-star:hover {
+      border-color: var(--star);
+      color: var(--star);
+    }
+
+    .word-row-star.active {
+      background: var(--star-bg);
+      border-color: var(--star);
+      color: #d97706;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .word-row-star.active {
+        color: #fbbf24;
+      }
+    }
+
+    /* Skróty klawiszowe */
+    .shortcuts {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    kbd {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    @media (max-width: 540px) {
+      h1 { font-size: 1.45rem; }
+      .scene { height: 295px; }
+      .word-main { font-size: 1.45rem; }
+      .nav-btn { padding: 11px 14px; font-size: 0.88rem; flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nagłówek -->
+  <header>
+    <span class="unit-pill">Język Angielski • Wordlist</span>
+    <h1>Fiszki – Unit 8 (Pieniądze i zakupy)</h1>
+    <p class="subtitle">Zaznacz trudne słówka gwiazdką (★) i ćwicz je w osobnej sekcji „Do powtórki”</p>
+  </header>
+
+  <!-- Filtry po pojedynczej kolumnie + sekcja zaznaczonych -->
+  <div class="filters" id="filters" role="group" aria-label="Filtr kolumn">
+    <button class="filter-btn active" data-cat="all">Wszystkie (<span id="count-all">77</span>)</button>
+    <button class="filter-btn" data-cat="starred">★ Do powtórki (<span id="count-starred">0</span>)</button>
+    <button class="filter-btn" data-cat="vocabulary">Vocabulary – MP3 64 (<span id="count-vocabulary">36</span>)</button>
+    <button class="filter-btn" data-cat="listening">Listening &amp; Vocabulary – MP3 66 (<span id="count-listening">15</span>)</button>
+    <button class="filter-btn" data-cat="challenge">Challenge! – MP3 72 (<span id="count-challenge">26</span>)</button>
+  </div>
+
+  <!-- Pasek narzędzi -->
+  <div class="toolbar">
+    <button class="tool-btn" id="shuffleBtn" title="Losowa kolejność kart">🔀 Pomieszaj</button>
+    <button class="tool-btn" id="resetOrderBtn" title="Przywróć kolejność z podręcznika">📋 Kolejność z książki</button>
+    <button class="tool-btn" id="directionBtn" title="Zmień język na przodzie fiszki">🇬🇧 EN → PL</button>
+    <span class="counter" id="counter">1 / 77</span>
+  </div>
+
+  <!-- Komunikat gdy sekcja "Do powtórki" jest pusta -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">⭐</div>
+    <div class="empty-title">Brak zaznaczonych słówek do powtórki</div>
+    <p class="empty-desc">
+      Podczas przeglądania fiszek kliknij przycisk <strong>„☆ Do powtórki”</strong> w prawym górnym rogu karty (lub naciśnij klawisz <kbd>S</kbd>), aby dodać trudne słówko do tej sekcji.
+    </p>
+    <button class="nav-btn flip-main" id="backToAllBtn">Wróć do wszystkich słówek</button>
+  </div>
+
+  <!-- Interaktywna karta 3D -->
+  <div class="scene" id="scene" tabindex="0" role="button" aria-label="Fiszka – kliknij, aby odwrócić">
+    <div class="card" id="card">
+      <div class="card-face front cat-vocabulary" id="cardFront">
+        <span class="badge cat-vocabulary" id="frontBadge">Vocabulary (MP3 64)</span>
+        <button type="button" class="star-btn" id="frontStarBtn" title="Dodaj lub usuń z sekcji Do powtórki (klawisz S)">☆ Do powtórki</button>
+        <div class="side-label" id="frontSide">ANGIELSKI</div>
+        <div class="word-main" id="frontText">bank</div>
+        <div class="phonetic" id="frontPhonetic">/bæŋk/</div>
+        <span class="hint">Kliknij kartę lub naciśnij Spację, aby odwrócić</span>
+      </div>
+      <div class="card-face back cat-vocabulary" id="cardBack">
+        <span class="badge cat-vocabulary" id="backBadge">Vocabulary (MP3 64)</span>
+        <button type="button" class="star-btn" id="backStarBtn" title="Dodaj lub usuń z sekcji Do powtórki (klawisz S)">☆ Do powtórki</button>
+        <div class="side-label" id="backSide">POLSKI</div>
+        <div class="word-main" id="backText">deponować w banku; bank</div>
+        <div class="phonetic" id="backPhonetic"></div>
+        <span class="hint">Kliknij kartę lub naciśnij Spację, aby wrócić</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pasek postępu -->
+  <div class="progress-wrap" id="progressWrap" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Nawigacja -->
+  <div class="nav-controls" id="navControls">
+    <button class="nav-btn" id="prevBtn">← Poprzednia</button>
+    <button class="nav-btn flip-main" id="flipBtn">Odwróć kartę</button>
+    <button class="nav-btn" id="nextBtn">Następna →</button>
+  </div>
+
+  <!-- Informacja o skrótach -->
+  <p class="shortcuts" id="shortcutsInfo">
+    Skróty: <kbd>Spacja</kbd> odwróć &nbsp;|&nbsp; <kbd>←</kbd> <kbd>→</kbd> zmień kartę &nbsp;|&nbsp; <kbd>S</kbd> zaznacz do powtórki
+  </p>
+
+  <!-- Szybka lista wszystkich słówek do hurtowego zaznaczania -->
+  <div class="list-drawer-wrap">
+    <button type="button" class="drawer-toggle-btn" id="toggleListBtn">
+      <span>📝 Lista słówek i szybkie zaznaczanie trudnych</span>
+      <span id="drawerArrow">▼ Pokaż</span>
+    </button>
+    <div class="word-list-panel" id="wordListPanel">
+      <div class="word-list-header">
+        <span>Kliknij gwiazdkę przy słówku, aby dodać je do powtórki (zapisuje się automatycznie w przeglądarce)</span>
+        <button type="button" class="tool-btn danger-btn" id="clearStarredBtn">🗑️ Wyczyść zaznaczone</button>
+      </div>
+      <div id="wordListContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    // Pełna baza 77 słówek z Unit 8 z unikalnym ID dla zapisu w localStorage
+    const RAW_FLASHCARDS = [
+      // 1. Vocabulary (MP3 64) - 36 słówek
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "bank", phonetic: "/bæŋk/", pl: "deponować w banku; bank" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "bank card", phonetic: "/ˈbæŋk kɑː(r)d/", pl: "karta płatnicza" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "branch", phonetic: "/brɑːntʃ/", pl: "oddział, placówka" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "cashpoint", phonetic: "/ˈkæʃˌpɔɪnt/", pl: "bankomat" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "charge", phonetic: "/tʃɑː(r)dʒ/", pl: "obciążyć opłatą; opłata" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "check your balance", phonetic: "/ˌtʃek jə(r) ˈbæləns/", pl: "sprawdzić stan konta" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "coin", phonetic: "/kɔɪn/", pl: "moneta" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "contactless payment", phonetic: "/ˌkɒntæktləs ˈpeɪmənt/", pl: "płatność zbliżeniowa" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "cost", phonetic: "/kɒst/", pl: "kosztować; koszt" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "currency", phonetic: "/ˈkʌrənsi/", pl: "waluta" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "deposit", phonetic: "/dɪˈpɒzɪt/", pl: "wpłata, zadatek, kaucja" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "deposit cash", phonetic: "/dɪˌpɒzɪt ˈkæʃ/", pl: "wpłacić gotówkę na konto" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "detect", phonetic: "/dɪˈtekt/", pl: "wykryć" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "equal", phonetic: "/ˈiːkwəl/", pl: "równać się" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "fraud", phonetic: "/frɔːd/", pl: "oszustwo" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "insert your card", phonetic: "/ɪnˌsɜː(r)t jə(r) ˈkɑː(r)d/", pl: "włożyć kartę" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "key in your PIN number", phonetic: "/ˌkiː ɪn jə(r) ˈpɪn ˌnʌmbə(r)/", pl: "wprowadzać PIN" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "loose change", phonetic: "/ˌluːs ˈtʃeɪndʒ/", pl: "drobne, bilon" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "loyalty card", phonetic: "/ˈlɔɪəlti kɑː(r)d/", pl: "karta lojalnościowa" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "make a payment / transaction", phonetic: "/ˌmeɪk ə ˈpeɪmənt, trænˈzækʃ(ə)n/", pl: "dokonać płatności / transakcji" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "note", phonetic: "/nəʊt/", pl: "banknot" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "offer financial advice", phonetic: "/ˌɒfə(r) faɪˌnænʃ(ə)l ədˈvaɪs/", pl: "prowadzić doradztwo finansowe" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "online banking", phonetic: "/ˌɒnlaɪn ˈbæŋkɪŋ/", pl: "bankowość internetowa" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "pay", phonetic: "/peɪ/", pl: "płacić; wynagrodzenie" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "pay in a cheque", phonetic: "/ˌpeɪ ɪn ə ˈtʃek/", pl: "zrealizować czek" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "pay in cash / by card / online", phonetic: "/ˌpeɪ ɪn ˈkæʃ, baɪ ˈkɑː(r)d, ɒnˈlaɪn/", pl: "płacić gotówką / kartą / przez Internet" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "piece", phonetic: "/piːs/", pl: "moneta" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "piggy bank", phonetic: "/ˈpɪɡi bæŋk/", pl: "skarbonka" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "pocket money", phonetic: "/ˈpɒkɪt ˌmʌni/", pl: "kieszonkowe" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "report a lost / stolen card", phonetic: "/rɪˌpɔː(r)t ə ˌlɒst, ˌstəʊlən ˈkɑː(r)d/", pl: "zgłosić zgubienie / kradzież karty" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "sterling", phonetic: "/ˈstɜː(r)lɪŋ/", pl: "funt szterling" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "take out a loan", phonetic: "/ˌteɪk aʊt ə ˈləʊn/", pl: "zaciągnąć kredyt" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "telephone banking", phonetic: "/ˈtelɪˌfəʊn ˌbæŋkɪŋ/", pl: "bankowość telefoniczna" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "transfer (noun)", phonetic: "/ˈtrænsfɜː(r)/", pl: "przelew" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "transfer (verb)", phonetic: "/trænsˈfɜː(r)/", pl: "przelewać" },
+      { cat: "vocabulary", catLabel: "Vocabulary (MP3 64)", en: "withdraw cash", phonetic: "/wɪðˌdrɔː ˈkæʃ/", pl: "wypłacić gotówkę z konta" },
+
+      // 2. Listening and vocabulary (MP3 66) - 15 słówek
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "appalled", phonetic: "/əˈpɔːld/", pl: "zbulwersowany" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "auctioneer", phonetic: "/ˌɔːkʃəˈnɪə(r)/", pl: "licytator" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "badger sb into doing sth", phonetic: "/ˈbædʒə(r) ˌsʌmbədi ˌɪntə ˈduːɪŋ ˌsʌmθɪŋ/", pl: "namówić kogoś na zrobienie czegoś" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "car boot sale", phonetic: "/ˈkɑː(r) buːt seɪl/", pl: "pchli targ" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "charity shop", phonetic: "/ˈtʃærəti ʃɒp/", pl: "sklep instytucji charytatywnej" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "have a negative impact on sth", phonetic: "/ˌhæv ə ˌneɡətɪv ˈɪmpækt ɒn ˌsʌmθɪŋ/", pl: "mieć na coś negatywny wpływ" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "high-income job", phonetic: "/ˌhaɪ ˈɪnkʌm dʒɒb/", pl: "wysoko płatna praca" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "initiate", phonetic: "/ɪˈnɪʃieɪt/", pl: "zainicjować" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "keep up your lifestyle", phonetic: "/ˌkiːp ʌp jə(r) ˈlaɪfˌstaɪl/", pl: "utrzymać poziom życia" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "land a job", phonetic: "/ˌlænd ə ˈdʒɒb/", pl: "znaleźć pracę" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "live beyond your means", phonetic: "/ˌlɪv bɪˌjɒnd jə(r) ˈmiːnz/", pl: "żyć ponad stan" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "local businesses", phonetic: "/ˌləʊk(ə)l ˈbɪznəsɪz/", pl: "lokalne firmy" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "manage your money / time", phonetic: "/ˌmænɪdʒ jə(r) ˈmʌni, ˈtaɪm/", pl: "zarządzać pieniędzmi / czasem" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "materialistic", phonetic: "/məˌtɪəriəˈlɪstɪk/", pl: "materialistyczny" },
+      { cat: "listening", catLabel: "Listening & Vocabulary (MP3 66)", en: "minimalist", phonetic: "/ˈmɪnɪməlɪst/", pl: "minimalista" },
+
+      // 3. Challenge! (MP3 72) - 26 słówek
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "borrow sth from sb", phonetic: "/ˈbɒrəʊ ˌsʌmθɪŋ frəm ˌsʌmbədi/", pl: "pożyczać coś od kogoś" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "broke", phonetic: "/brəʊk/", pl: "spłukany" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "change", phonetic: "/tʃeɪndʒ/", pl: "reszta; rozmienić" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "comfortable", phonetic: "/ˈkʌmftəb(ə)l/", pl: "wygodny" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "convenient", phonetic: "/kənˈviːniənt/", pl: "dogodny" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "economic", phonetic: "/ˌiːkəˈnɒmɪk/", pl: "gospodarczy" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "economical", phonetic: "/ˌiːkəˈnɒmɪk(ə)l/", pl: "oszczędny" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "exchange", phonetic: "/ɪksˈtʃeɪndʒ/", pl: "wymienić (waluty)" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "expenses", phonetic: "/ɪkˈspensɪz/", pl: "wydatki" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "go into the red", phonetic: "/ˌɡəʊ ˌɪntə ðə ˈred/", pl: "mieć debet" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "go over the budget", phonetic: "/ˌɡəʊ ˌəʊvə ðə ˈbʌdʒɪt/", pl: "przekroczyć budżet" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "income", phonetic: "/ˈɪnkʌm/", pl: "dochód" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "lend sth to sb", phonetic: "/ˈlend ˌsʌmθɪŋ tə ˌsʌmbədi/", pl: "pożyczyć coś komuś" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "occasion", phonetic: "/əˈkeɪʒ(ə)n/", pl: "specjalna okazja" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "pick up a bargain", phonetic: "/ˌpɪk ʌp ə ˈbɑː(r)ɡɪn/", pl: "upolować okazję" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "priceless", phonetic: "/ˈpraɪsləs/", pl: "bezcenny" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "rest", phonetic: "/rest/", pl: "pozostała część" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "save for a rainy day", phonetic: "/ˌseɪv fər ə ˌreɪni ˈdeɪ/", pl: "odkładać na czarną godzinę" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "sentimental value", phonetic: "/ˌsentɪˌment(ə)l ˈvæljuː/", pl: "wartość sentymentalna" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "split the bill", phonetic: "/ˌsplɪt ðə ˈbɪl/", pl: "podzielić rachunek" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "sponge off", phonetic: "/ˈspʌndʒ ɒf/", pl: "naciągać" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "valuable", phonetic: "/ˈvæljuəb(ə)l/", pl: "wartościowy" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "value", phonetic: "/ˈvæljuː/", pl: "cenić; wartość" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "worth", phonetic: "/wɜː(r)θ/", pl: "wart; wartość" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "worthless", phonetic: "/ˈwɜː(r)θləs/", pl: "bezwartościowy" },
+      { cat: "challenge", catLabel: "Challenge! (MP3 72)", en: "worthy", phonetic: "/ˈwɜː(r)ði/", pl: "szlachetny" }
+    ];
+
+    const FLASHCARDS = RAW_FLASHCARDS.map((item, idx) => ({ ...item, id: idx }));
+    const STORAGE_KEY = "fiszki_unit8_starred_ids_v1";
+
+    // Wczytywanie zaznaczonych kart z localStorage
+    function loadStarredIds() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return new Set();
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? new Set(parsed) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveStarredIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...starredIds]));
+      } catch (e) {
+        // Ignoruj błędy prywatnego trybu przeglądarki
+      }
+    }
+
+    // Stan aplikacji
+    let starredIds = loadStarredIds();
+    let currentCategory = "all";
+    let currentDeck = [...FLASHCARDS];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let reverseDirection = false;
+
+    // Referencje DOM
+    const cardEl = document.getElementById("card");
+    const cardFront = document.getElementById("cardFront");
+    const cardBack = document.getElementById("cardBack");
+    const frontBadge = document.getElementById("frontBadge");
+    const backBadge = document.getElementById("backBadge");
+    const frontStarBtn = document.getElementById("frontStarBtn");
+    const backStarBtn = document.getElementById("backStarBtn");
+    const frontSide = document.getElementById("frontSide");
+    const backSide = document.getElementById("backSide");
+    const frontText = document.getElementById("frontText");
+    const backText = document.getElementById("backText");
+    const frontPhonetic = document.getElementById("frontPhonetic");
+    const backPhonetic = document.getElementById("backPhonetic");
+    const counterEl = document.getElementById("counter");
+    const progressBar = document.getElementById("progressBar");
+    const progressWrap = document.getElementById("progressWrap");
+    const navControls = document.getElementById("navControls");
+    const shortcutsInfo = document.getElementById("shortcutsInfo");
+    const emptyState = document.getElementById("emptyState");
+    const sceneEl = document.getElementById("scene");
+    const directionBtn = document.getElementById("directionBtn");
+    const wordListContainer = document.getElementById("wordListContainer");
+
+    // Aktualizacja liczników na przyciskach filtrów
+    function updateFilterCounts() {
+      document.getElementById("count-all").textContent = FLASHCARDS.length;
+      document.getElementById("count-starred").textContent = starredIds.size;
+      document.getElementById("count-vocabulary").textContent = FLASHCARDS.filter(c => c.cat === "vocabulary").length;
+      document.getElementById("count-listening").textContent = FLASHCARDS.filter(c => c.cat === "listening").length;
+      document.getElementById("count-challenge").textContent = FLASHCARDS.filter(c => c.cat === "challenge").length;
+    }
+
+    // Budowanie talii według wybranej kategorii
+    function buildDeck(cat, keepOrder = true) {
+      let base;
+      if (cat === "all") {
+        base = [...FLASHCARDS];
+      } else if (cat === "starred") {
+        base = FLASHCARDS.filter(item => starredIds.has(item.id));
+      } else {
+        base = FLASHCARDS.filter(item => item.cat === cat);
+      }
+
+      if (!keepOrder) {
+        for (let i = base.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [base[i], base[j]] = [base[j], base[i]];
+        }
+      }
+
+      currentDeck = base;
+      currentIndex = 0;
+      isFlipped = false;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+    }
+
+    // Aktualizacja wyglądu gwiazdki na bieżącej karcie
+    function updateCardStarUI(isStarred) {
+      [frontStarBtn, backStarBtn].forEach(btn => {
+        btn.classList.toggle("starred", isStarred);
+        btn.textContent = isStarred ? "★ Zaznaczono" : "☆ Do powtórki";
+      });
+      cardFront.classList.toggle("is-starred-face", isStarred);
+      cardBack.classList.toggle("is-starred-face", isStarred);
+    }
+
+    // Renderowanie bieżącej fiszki
+    function renderCard() {
+      const isEmpty = currentDeck.length === 0;
+
+      emptyState.classList.toggle("visible", isEmpty);
+      sceneEl.style.display = isEmpty ? "none" : "block";
+      progressWrap.style.display = isEmpty ? "none" : "block";
+      navControls.style.display = isEmpty ? "none" : "flex";
+      shortcutsInfo.style.display = isEmpty ? "none" : "block";
+
+      if (isEmpty) {
+        counterEl.textContent = "0 / 0";
+        return;
+      }
+
+      if (currentIndex >= currentDeck.length) {
+        currentIndex = currentDeck.length - 1;
+      }
+
+      const item = currentDeck[currentIndex];
+      const isStarred = starredIds.has(item.id);
+
+      cardFront.className = "card-face front cat-" + item.cat;
+      cardBack.className = "card-face back cat-" + item.cat;
+      frontBadge.className = "badge cat-" + item.cat;
+      backBadge.className = "badge cat-" + item.cat;
+
+      frontBadge.textContent = item.catLabel;
+      backBadge.textContent = item.catLabel;
+
+      updateCardStarUI(isStarred);
+
+      if (!reverseDirection) {
+        frontSide.textContent = "ANGIELSKI";
+        frontText.textContent = item.en;
+        frontPhonetic.textContent = item.phonetic;
+
+        backSide.textContent = "POLSKI";
+        backText.textContent = item.pl;
+        backPhonetic.textContent = "";
+      } else {
+        frontSide.textContent = "POLSKI";
+        frontText.textContent = item.pl;
+        frontPhonetic.textContent = "";
+
+        backSide.textContent = "ANGIELSKI";
+        backText.textContent = item.en;
+        backPhonetic.textContent = item.phonetic;
+      }
+
+      counterEl.textContent = `${currentIndex + 1} / ${currentDeck.length}`;
+      const pct = ((currentIndex + 1) / currentDeck.length) * 100;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    // Przełączanie gwiazdki dla konkretnego ID słówka
+    function toggleStarById(id) {
+      if (starredIds.has(id)) {
+        starredIds.delete(id);
+      } else {
+        starredIds.add(id);
+      }
+      saveStarredIds();
+      updateFilterCounts();
+      renderWordList();
+
+      // Jeśli jesteśmy w zakładce "Do powtórki" i odznaczyliśmy kartę, usuń ją z aktywnej talii
+      if (currentCategory === "starred") {
+        currentDeck = currentDeck.filter(item => starredIds.has(item.id));
+        isFlipped = false;
+        cardEl.classList.remove("is-flipped");
+      }
+      renderCard();
+    }
+
+    // Renderowanie rozwijanej listy wszystkich słówek
+    function renderWordList() {
+      wordListContainer.innerHTML = "";
+      FLASHCARDS.forEach(item => {
+        const isStarred = starredIds.has(item.id);
+        const row = document.createElement("div");
+        row.className = "word-row";
+
+        const info = document.createElement("div");
+        info.className = "word-row-info";
+        info.title = "Kliknij, aby otworzyć tę fiszkę";
+        info.innerHTML = `
+          <span class="word-row-en">${item.en}</span>
+          <span class="word-row-pl">${item.pl}</span>
+        `;
+        info.addEventListener("click", () => {
+          // Przejdź do wybranej fiszki w odpowiedniej talii
+          if (currentCategory !== "all" && currentCategory !== item.cat && !(currentCategory === "starred" && isStarred)) {
+            currentCategory = "all";
+            document.querySelectorAll(".filter-btn").forEach(b => {
+              b.classList.toggle("active", b.dataset.cat === "all");
+            });
+            buildDeck("all", true);
+          }
+          const foundIdx = currentDeck.findIndex(c => c.id === item.id);
+          if (foundIdx !== -1) {
+            currentIndex = foundIdx;
+            isFlipped = false;
+            cardEl.classList.remove("is-flipped");
+            renderCard();
+            sceneEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "word-row-star" + (isStarred ? " active" : "");
+        btn.textContent = isStarred ? "★ W powtórce" : "☆ Zaznacz";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleStarById(item.id);
+        });
+
+        row.appendChild(info);
+        row.appendChild(btn);
+        wordListContainer.appendChild(row);
+      });
+    }
+
+    // Odwracanie karty 3D
+    function flipCard() {
+      if (!currentDeck.length) return;
+      isFlipped = !isFlipped;
+      cardEl.classList.toggle("is-flipped", isFlipped);
+    }
+
+    // Następna / poprzednia fiszka
+    function goNext() {
+      if (!currentDeck.length) return;
+      currentIndex = (currentIndex + 1) % currentDeck.length;
+      isFlipped = false;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+    }
+
+    function goPrev() {
+      if (!currentDeck.length) return;
+      currentIndex = (currentIndex - 1 + currentDeck.length) % currentDeck.length;
+      isFlipped = false;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+    }
+
+    // Obsługa kliknięć w gwiazdkę na karcie (bez odwracania samej fiszki)
+    [frontStarBtn, backStarBtn].forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!currentDeck.length) return;
+        toggleStarById(currentDeck[currentIndex].id);
+      });
+    });
+
+    // Obsługa filtrów kolumn i sekcji "Do powtórki"
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.cat;
+        buildDeck(currentCategory, true);
+      });
+    });
+
+    document.getElementById("backToAllBtn").addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === "all");
+      });
+      currentCategory = "all";
+      buildDeck("all", true);
+    });
+
+    // Obsługa kliknięć i nawigacji
+    sceneEl.addEventListener("click", flipCard);
+    document.getElementById("flipBtn").addEventListener("click", flipCard);
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+
+    // Tasowanie i przywracanie kolejności
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      buildDeck(currentCategory, false);
+    });
+
+    document.getElementById("resetOrderBtn").addEventListener("click", () => {
+      buildDeck(currentCategory, true);
+    });
+
+    // Zmiana kierunku EN -> PL / PL -> EN
+    directionBtn.addEventListener("click", () => {
+      reverseDirection = !reverseDirection;
+      directionBtn.textContent = reverseDirection ? "🇵🇱 PL → EN" : "🇬🇧 EN → PL";
+      directionBtn.classList.toggle("active-toggle", reverseDirection);
+      isFlipped = false;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+    });
+
+    // Rozwijanie / zwijanie listy słówek
+    const toggleListBtn = document.getElementById("toggleListBtn");
+    const wordListPanel = document.getElementById("wordListPanel");
+    const drawerArrow = document.getElementById("drawerArrow");
+
+    toggleListBtn.addEventListener("click", () => {
+      const isOpen = wordListPanel.classList.toggle("open");
+      drawerArrow.textContent = isOpen ? "▲ Ukryj" : "▼ Pokaż";
+    });
+
+    document.getElementById("clearStarredBtn").addEventListener("click", () => {
+      if (starredIds.size === 0) return;
+      starredIds.clear();
+      saveStarredIds();
+      updateFilterCounts();
+      renderWordList();
+      if (currentCategory === "starred") {
+        buildDeck("starred", true);
+      } else {
+        renderCard();
+      }
+    });
+
+    // Obsługa klawiatury (Spacja, Strzałki, S)
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === "ArrowRight") {
+        goNext();
+      } else if (e.code === "ArrowLeft") {
+        goPrev();
+      } else if (e.key === "s" || e.key === "S") {
+        if (currentDeck.length) {
+          toggleStarById(currentDeck[currentIndex].id);
+        }
+      }
+    });
+
+    // Obsługa gestów przesuwania palcem na urządzeniach mobilnych
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    sceneEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    sceneEl.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        if (diff < 0) {
+          goNext();
+        } else {
+          goPrev();
+        }
+      }
+    }, { passive: true });
+
+    // Start aplikacji
+    updateFilterCounts();
+    renderWordList();
+    renderCard();
+  </script>
+</body>
+</html>
